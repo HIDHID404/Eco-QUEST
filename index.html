@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECO-QUEST</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- WAJIB UNTUK IKON POS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HALAMAN UTAMA -->
+    <div id="start-screen" class="screen">
+        <div class="sun"></div>
+        <div class="clouds">
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            <div class="cloud cloud3"></div>
+        </div>
+        <div class="mountains">
+            <div class="mountain mountain1"></div>
+            <div class="mountain mountain2"></div>
+            <div class="mountain mountain3"></div>
+        </div>
+        <div class="terraces">
+            <div class="terrace terrace-back"></div>
+            <div class="terrace terrace-mid"></div>
+            <div class="terrace terrace-front"></div>
+        </div>
+        <div class="trees-container">
+            <div class="tree tree-left">
+                <div class="tree-trunk"></div>
+                <div class="tree-leaves"></div>
+            </div>
+            <div class="tree tree-right">
+                <div class="tree-trunk"></div>
+                <div class="tree-leaves"></div>
+            </div>
+        </div>
+        <div class="falling-leaves">
+            <div class="leaf leaf1">🍃</div>
+            <div class="leaf leaf2">🍂</div>
+            <div class="leaf leaf3">🍃</div>
+            <div class="leaf leaf4">🍂</div>
+            <div class="leaf leaf5">🍃</div>
+        </div>
+
+        <div class="start-content">
+            <h1>🌾 ECO-QUEST 🌾</h1>
+            <p class="subtitle">Petualangan Ekosistem Sawah</p>
+            <button class="start-btn" onclick="startGame()">▶ Mulai Bermain</button>
+        </div>
+    </div>
+
+    <!-- HALAMAN PETA -->
+    <div id="game-screen" class="screen hidden">
+        <div class="header">
+            <h2>Peta Petualangan</h2>
+            <button id="kamus-btn" onclick="openKamus()" style="padding: 5px 15px; font-size: 14px;">📖 Kamus</button>
+            <div class="score-board">Skor: <span id="score">0</span> / 100</div>
+        </div>
+
+        <div class="map-container" id="map-container">
+            <div id="pawn">🧑‍🌾</div>
+        </div>
+
+        <div class="controls">
+            <button id="roll-btn" onclick="rollDice()">🎲 Lempar Dadu</button>
+            <div id="dice-result">Angka: -</div>
+        </div>
+    </div>
+
+    <!-- MODAL MINI-GAME -->
+    <div id="challenge-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="challenge-title">Tantangan</h3>
+            <p id="challenge-question">Pertanyaan...</p>
+            <!-- WAJIB: id ini yang dipakai script.js -->
+            <div id="interactive-area"></div>
+            <div id="feedback" class="hidden"></div>
+            <button id="close-modal" class="hidden" onclick="closeChallenge()">Lanjutkan</button>
+        </div>
+    </div>
+
+    <!-- MODAL KAMUS -->
+    <div id="kamus-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>📖 Kamus Ekosistem</h3>
+            <ul style="text-align: left; line-height: 1.6; font-size: 15px;">
+                <li><b>Ekosistem:</b> Hubungan timbal balik makhluk hidup dengan lingkungannya.</li>
+                <li><b>Biotik:</b> Komponen makhluk hidup (tumbuhan, hewan, manusia).</li>
+                <li><b>Abiotik:</b> Komponen benda mati (air, tanah, udara, matahari).</li>
+                <li><b>Produsen:</b> Makhluk hidup yang bisa membuat makanan sendiri.</li>
+                <li><b>Konsumen:</b> Makhluk hidup yang memakan makhluk hidup lain.</li>
+                <li><b>Dekomposer:</b> Organisme pengurai sisa makhluk hidup.</li>
+            </ul>
+            <button onclick="closeKamus()" style="margin-top: 15px;">Tutup Kamus</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
